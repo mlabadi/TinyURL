@@ -67,12 +67,11 @@ Status codes: `400` invalid input, `401` bad/missing key, `404` unknown code, `4
 | Device | Destination |
 |---|---|
 | iPhone / iPad / iPod (incl. iPadOS desktop-mode Safari) | App Store `id1214681230` |
-| Huawei (UA contains HUAWEI, HuaweiBrowser, HarmonyOS, OpenHarmony or HMSCore) | AppGallery via `appmarket://details?id=com.rta.suhail` |
+| Huawei (UA contains HUAWEI, HuaweiBrowser, HarmonyOS, OpenHarmony or HMSCore) | AppGallery, `C111052843` |
 | Other Android | Google Play `com.rta.suhail` |
 | Desktop / unknown | No redirect; shows all three store buttons |
 
 The page works on its own on any static host. Store URLs are the `href`s of the three buttons.
 
 Caveats:
-- **Huawei:** replace the `appmarket://` link with the AppGallery `https://appgallery.huawei.com/app/C<id>` link from rta.ae when available. The `appmarket://` scheme only works where AppGallery is installed and assumes the AppGallery package name matches Google Play.
 - Huawei detection relies on the user agent. Chrome on some Huawei phones reports only a model code (e.g. `ELS-NX9`), so those devices fall through to Google Play.

@@ -94,7 +94,7 @@ def test_dubai_transport_store_page(client):
     body = r.get_data(as_text=True)
     assert "apps.apple.com/app/id1214681230" in body
     assert "play.google.com/store/apps/details?id=com.rta.suhail" in body
-    assert "appmarket://details?id=com.rta.suhail" in body
+    assert "appgallery.huawei.com/app/C111052843" in body
 
 
 def test_app_alias_reserved(client):

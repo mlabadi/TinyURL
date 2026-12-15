@@ -18,18 +18,15 @@
 <p id="msg">Choose your app store:</p>
 <a class="store" id="ios"     href="https://apps.apple.com/app/id1214681230">App Store (iPhone / iPad)</a>
 <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.rta.suhail">Google Play (Android)</a>
-<a class="store" id="huawei"  href="appmarket://details?id=com.rta.suhail">AppGallery (Huawei)</a>
+<a class="store" id="huawei"  href="https://appgallery.huawei.com/app/C111052843">AppGallery (Huawei)</a>
 
 <script>
 (function () {
   // Store links. Edit these if the listings change.
-  // HUAWEI: replace with the https://appgallery.huawei.com/app/C<id> link from
-  // rta.ae when you have it. appmarket:// opens AppGallery by package name and
-  // works only on devices that have AppGallery installed.
   var STORES = {
     ios:     document.getElementById('ios').href,
     android: document.getElementById('android').href,
-    huawei:  document.getElementById('huawei').getAttribute('href')
+    huawei:  document.getElementById('huawei').href
   };
 
   var ua = navigator.userAgent || '';
