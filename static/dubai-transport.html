@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get the Dubai Transport app</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:420px;margin:3rem auto;padding:0 20px;color:#222;text-align:center}
+ h1{font-size:1.4rem;margin-bottom:.3rem}
+ p{color:#555;margin-top:0}
+ a.store{display:block;margin:.6rem 0;padding:.85rem;border-radius:8px;background:#c8102e;color:#fff;text-decoration:none;font-weight:600}
+ a.store.secondary{background:#fff;color:#c8102e;border:1px solid #c8102e}
+</style>
+</head>
+<body>
+<h1>Dubai Transport</h1>
+<p id="msg">Choose your app store:</p>
+<a class="store" id="ios"     href="https://apps.apple.com/app/id1214681230">App Store (iPhone / iPad)</a>
+<a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.rta.suhail">Google Play (Android)</a>
+<a class="store" id="huawei"  href="appmarket://details?id=com.rta.suhail">AppGallery (Huawei)</a>
+
+<script>
+(function () {
+  // Store links. Edit these if the listings change.
+  // HUAWEI: replace with the https://appgallery.huawei.com/app/C<id> link from
+  // rta.ae when you have it. appmarket:// opens AppGallery by package name and
+  // works only on devices that have AppGallery installed.
+  var STORES = {
+    ios:     document.getElementById('ios').href,
+    android: document.getElementById('android').href,
+    huawei:  document.getElementById('huawei').getAttribute('href')
+  };
+
+  var ua = navigator.userAgent || '';
+
+  function platform() {
+    // Huawei first: its user agents also contain "Android".
+    if (/HUAWEI|HuaweiBrowser|HarmonyOS|OpenHarmony|HMSCore/i.test(ua)) return 'huawei';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    // iPadOS 13+ Safari reports a Mac user agent; a touch screen gives it away.
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    return null; // desktop or unknown: leave the buttons for the user.
+  }
+
+  var p = platform();
+  if (p) {
+    document.getElementById('msg').textContent = 'Opening the store… If nothing happens, tap a button below.';
+    // Put the detected store first and de-emphasise the others.
+    var mine = document.getElementById(p);
+    mine.parentNode.insertBefore(mine, document.querySelector('a.store'));
+    ['ios', 'android', 'huawei'].forEach(function (k) {
+      if (k !== p) document.getElementById(k).className = 'store secondary';
+    });
+    window.location.replace(STORES[p]);
+  }
+})();
+</script>
+</body>
+</html>

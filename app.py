@@ -12,13 +12,14 @@ import string
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
-from flask import Flask, abort, current_app, g, jsonify, redirect, render_template_string, request
+from flask import (Flask, abort, current_app, g, jsonify, redirect, render_template_string, request,
+                   send_from_directory)
 
 ALPHABET = string.ascii_letters + string.digits  # base62
 ALIAS_RE = re.compile(r"^[A-Za-z0-9_-]{3,32}$")
 MAX_URL_LENGTH = 2048
 # Paths the app owns; custom aliases may not shadow them.
-RESERVED = {"api", "static", "health", "admin", "login", "favicon.ico", "robots.txt"}
+RESERVED = {"api", "app", "static", "health", "admin", "login", "favicon.ico", "robots.txt"}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS links (
@@ -181,6 +182,13 @@ def _register_routes(app):
     def health():
         get_db().execute("SELECT 1")
         return jsonify(status="ok")
+
+    @app.get("/app/dubai-transport")
+    def dubai_transport_app():
+        # Static page that sends each device to its app store (see the file for details).
+        resp = send_from_directory(app.static_folder, "dubai-transport.html")
+        resp.headers["Cache-Control"] = "public, max-age=300"
+        return resp
 
     @app.post("/api/shorten")
     def shorten():

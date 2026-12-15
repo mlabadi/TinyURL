@@ -24,6 +24,7 @@ Tests: `pip install pytest && pytest -q`
 | `DELETE` | `/api/links/<code>` | `X-API-Key` | Remove a link |
 | `GET` | `/` | none | Web form |
 | `GET` | `/health` | none | Health check |
+| `GET` | `/app/dubai-transport` | none | Sends the device to its app store (see below) |
 
 ```bash
 curl -X POST https://m.rta.ae/api/shorten -H 'X-API-Key: change-me' \
@@ -58,3 +59,20 @@ Status codes: `400` invalid input, `401` bad/missing key, `404` unknown code, `4
 2. Terminate TLS in front of it (nginx, ALB, etc.) and proxy to port 8000.
 3. Mount `/data` on persistent storage and back up `tinyurl.db`.
 4. SQLite is fine for one instance. For multiple replicas, move to PostgreSQL and add a cache (e.g. Redis) in front of redirects.
+
+## Dubai Transport app link
+
+`https://m.rta.ae/app/dubai-transport` serves `static/dubai-transport.html`, which detects the device in the browser and redirects:
+
+| Device | Destination |
+|---|---|
+| iPhone / iPad / iPod (incl. iPadOS desktop-mode Safari) | App Store `id1214681230` |
+| Huawei (UA contains HUAWEI, HuaweiBrowser, HarmonyOS, OpenHarmony or HMSCore) | AppGallery via `appmarket://details?id=com.rta.suhail` |
+| Other Android | Google Play `com.rta.suhail` |
+| Desktop / unknown | No redirect; shows all three store buttons |
+
+The page works on its own on any static host. Store URLs are the `href`s of the three buttons.
+
+Caveats:
+- **Huawei:** replace the `appmarket://` link with the AppGallery `https://appgallery.huawei.com/app/C<id>` link from rta.ae when available. The `appmarket://` scheme only works where AppGallery is installed and assumes the AppGallery package name matches Google Play.
+- Huawei detection relies on the user agent. Chrome on some Huawei phones reports only a model code (e.g. `ELS-NX9`), so those devices fall through to Google Play.
